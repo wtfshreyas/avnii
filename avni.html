@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine Website</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: pink;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .container {
+      text-align: center;
+      z-index: 10;
+    }
+
+    h1 {
+      color: red;
+      font-size: 3em;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 15px 30px;
+      margin: 10px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .clickable {
+      background-color: red;
+      color: white;
+    }
+
+    .clickable:hover {
+      transform: scale(1.1);
+      background-color: darkred;
+    }
+
+    .unclickable {
+      background-color: gray;
+      color: white;
+      cursor: not-allowed;
+      position: absolute;
+      animation: moveAround 8s infinite linear;
+    }
+
+    @keyframes moveAround {
+      0% { top: 10%; left: 10%; }
+      25% { top: 10%; left: 70%; }
+      50% { top: 70%; left: 70%; }
+      75% { top: 70%; left: 10%; }
+      100% { top: 10%; left: 10%; }
+    }
+
+    /* Balloons */
+    .balloon {
+      width: 60px;
+      height: 80px;
+      background: red;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      position: absolute;
+      animation: float 10s infinite ease-in-out;
+    }
+
+    .balloon::after {
+      content: "";
+      width: 2px;
+      height: 40px;
+      background: black;
+      position: absolute;
+      top: 80px;
+      left: 29px;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); }
+      100% { transform: translateY(-120vh); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Happy Valentine's Day ❤️</h1>
+    <button class="clickable" onclick="alert('You clicked the Valentine button!')">Click Me</button>
+    <button class="unclickable">Can't Click Me</button>
+  </div>
+
+  <!-- Balloons -->
+  <div class="balloon" style="left:20%; animation-duration:12s; background:pink;"></div>
+  <div class="balloon" style="left:40%; animation-duration:15s; background:red;"></div>
+  <div class="balloon" style="left:60%; animation-duration:18s; background:purple;"></div>
+  <div class="balloon" style="left:80%; animation-duration:20s; background:hotpink;"></div>
+</body>
+</html>
+
+
